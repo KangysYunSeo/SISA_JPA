@@ -8,6 +8,8 @@ import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 @Slf4j
 @RequiredArgsConstructor
@@ -25,5 +27,10 @@ public class JpaApplication implements ApplicationRunner {
                 .name("Hermes")
                 .email("Castane12@gmail.com")
                 .age(18).build());
+
+        List<Member> m = memberRepository.findAllByName("Lowren");
+        for (int i=0;i<m.size();i++){
+            log.info(m.get(i).getName());
+        }
     }
 }

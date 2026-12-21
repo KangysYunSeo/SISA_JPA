@@ -3,21 +3,29 @@ package com.example.sisa_jpa.model;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 
+@Data
 @Entity
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "vip_table")
+@Table(name = "Member", indexes = {
+        @Index(name = "idx_name_age", columnList = "name, age"),
+        @Index(name = "idx_email", columnList = "email")
+})
 
 public class Member {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(name = "display_name")
+    @Column(name = "name", length = 2048, nullable = false)
     private String name;
-    @Column(name = "primary_contract")
+    @Column(name = "email", nullable = false, unique = true)
     private String email;
+    @Column(name = "age", nullable = false, columnDefinition = "INTEGER DEFAULT 10")
     private Integer age;
+    @Transient
+    private String address;
 }
