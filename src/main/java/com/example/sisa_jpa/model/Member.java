@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "Member", indexes = {
+@Table(name = "member", indexes = {
         @Index(name = "idx_name_age", columnList = "name, age"),
         @Index(name = "idx_email", columnList = "email")
 })
